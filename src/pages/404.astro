@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+---
+<Base title="Page Not Found | Bolen Bookkeeping" description="This page doesn't exist. Find bookkeeping for attorneys, services and pricing, or contact details for Bolen Bookkeeping." path="/404/" is404>
+  <PageHead seed={44} title="That page isn’t on the books" lead="The link may be old, or the address may have a typo. One of these should help.">
+    <ul class="finder">
+      <li><span>Books for a law firm</span><a class="go" href="/attorneys/">Bookkeeping for attorneys</a></li>
+      <li><span>What I do and what it costs</span><a class="go" href="/services/">Services and pricing</a></li>
+      <li><span>Talk to me</span><a class="go" href="/contact-us/">Contact Teresa</a></li>
+    </ul>
+  </PageHead>
+</Base>

@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Cta from '../../components/Cta.astro';
+import { serviceSchema } from '../../lib/schema';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }];
+const needs = [
+  ['I need the books handled every month', '/services/bookkeeping/', 'Monthly bookkeeping'],
+  ["I’m months behind", '/services/catch-up-bookkeeping/', 'Catch-up bookkeeping'],
+  ['I did my own books and something is off', '/services/catch-up-bookkeeping/', 'Bookkeeping cleanup'],
+  ['I have employees to pay', '/services/payroll/', 'Payroll'],
+  ['I run a law firm', '/attorneys/', 'Bookkeeping for attorneys'],
+];
+---
+<Base
+  title="Bookkeeping Services & Pricing in Redding, CA | Bolen"
+  description="Bookkeeping from $400 a month, plus catch-up work and payroll, for Redding and Shasta County businesses. See what's included and what affects price."
+  path="/services/"
+  crumbs={crumbs}
+  schema={[serviceSchema('/services/', 'Bookkeeping and payroll services', 'Bookkeeping')]}
+>
+  <PageHead seed={9} crumbs={crumbs} title="Bookkeeping and payroll services" lead="Three things, done by one person. Here is what each one covers and how it’s priced." />
+
+  <div class="price-book wrap">
+    <section class="price-row main">
+      <h2>Bookkeeping, from $400 a month</h2>
+      <div>
+        <p>Every month I categorize your transactions, reconcile your bank and credit card accounts, and send you a P&amp;L and balance sheet.</p>
+        <p>The $400 starting price is for ongoing monthly work. It doesn’t include catch-up or cleanup.</p>
+        <a class="go" href="/services/bookkeeping/">What monthly bookkeeping includes</a>
+      </div>
+      <p class="price"><span>from</span> $400 <span>a month</span></p>
+    </section>
+    <section class="price-row">
+      <h2>Catch-up and cleanup</h2>
+      <div>
+        <p>For books that are behind, or books that are wrong. Catch-up and cleanup projects are quoted separately, after a free consult.</p>
+        <a class="go" href="/services/catch-up-bookkeeping/">How catch-up and cleanup work</a>
+      </div>
+      <p class="price words">Quoted separately</p>
+    </section>
+    <section class="price-row">
+      <h2>Payroll</h2>
+      <div>
+        <p>I run your payroll and file your payroll tax forms, for small businesses and law firms.</p>
+        <a class="go" href="/services/payroll/">How payroll works</a>
+      </div>
+      <p class="price words">Contact me for a quote</p>
+    </section>
+  </div>
+
+  <section class="band wash"><div class="wrap split">
+    <h2>What affects your price</h2>
+    <div class="factors">
+      <div><h3>How many accounts</h3><p>Each bank account and credit card has to be reconciled every month.</p></div>
+      <div><h3>How many transactions</h3><p>A shop with hundreds of sales takes longer than a consultant with ten invoices.</p></div>
+      <p>Once I’ve seen both, you get a clear monthly price.</p>
+    </div>
+  </div></section>
+
+  <section class="band"><div class="wrap split">
+    <h2>Not sure what you need?</h2>
+    <ul class="finder">
+      {needs.map(([say, href, go]) => <li><span>{say}</span><a class="go" href={href}>{go}</a></li>)}
+    </ul>
+  </div></section>
+  <Cta />
+</Base>

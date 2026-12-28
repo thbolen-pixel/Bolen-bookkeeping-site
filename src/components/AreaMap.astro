@@ -1,0 +1,15 @@
+---
+import map from '../data/counties.json';
+const at: Record<string, [number, number]> = { Siskiyou: [205, 95], Shasta: [318, 195], Trinity: [166, 252], Humboldt: [96, 258], Tehama: [272, 318] };
+const main = ['Palo Cedro', 'Redding'];
+---
+<svg class="area-map" viewBox="38 8 362 344" role="img" aria-label="Map of the five Northern California counties I serve: Shasta, Tehama, Trinity, Siskiyou, and Humboldt, with Palo Cedro marked just east of Redding.">
+  {map.neighbors.map((d) => <path class="near" d={d} />)}
+  {map.served.map((c) => <path class:list={['served', { home: c.name === 'Shasta' }]} d={c.d} />)}
+  {map.served.map((c) => <text class:list={['county', { home: c.name === 'Shasta' }]} x={at[c.name][0]} y={at[c.name][1]}>{c.name}</text>)}
+  {map.towns.filter((t) => !main.includes(t.name)).map((t) => (
+    <g><circle class="town" cx={t.x} cy={t.y} r="2" /><text class="town-label" x={t.x + (t.name === 'Weaverville' ? -5 : 6)} y={t.y + 3.2} text-anchor={t.name === 'Weaverville' ? 'end' : 'start'}>{t.name}</text></g>
+  ))}
+  {map.towns.filter((t) => t.name === 'Redding').map((t) => <g><circle class="city" cx={t.x} cy={t.y} r="3.2" /><text class="city-label" x={t.x} y={t.y - 8} text-anchor="middle">Redding</text></g>)}
+  {map.towns.filter((t) => t.name === 'Palo Cedro').map((t) => <g><circle class="base-ring" cx={t.x} cy={t.y} r="8" /><circle class="base" cx={t.x} cy={t.y} r="4" /><text class="base-label" x={t.x + 12} y={t.y + 5}>Palo Cedro</text></g>)}
+</svg>

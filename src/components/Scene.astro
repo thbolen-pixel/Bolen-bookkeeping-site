@@ -1,0 +1,56 @@
+---
+// The homepage horizon: Mt. Shasta, valley ridges and Redding's Sundial Bridge.
+// The ridges flatten as they come forward and end as the ruled lines of the ledger below.
+import { ridges, shasta } from '../lib/ridges';
+const W = 1600, H = 640;
+const m = shasta(1240, 424, 322);
+const layers = ridges({
+  seed: 21, width: W, height: H, count: 10, top: 404, bottom: 616, amplitude: 132, calmLeft: 0.3,
+  colors: ['#8fa3cb', '#6f8fb6', '#4f7f98', '#2b7474', '#1f6266', '#174f54', '#12393e'],
+  treesOn: [4, 5, 6],
+});
+const back = layers.slice(0, 7);
+const front = layers.slice(8);
+// Sundial Bridge: one leaning pylon, with cables fanning down to a level deck.
+const deck = 560, foot = 1052, tip = [956, 412];
+const cables = Array.from({ length: 13 }, (_, i) => {
+  const t = i / 12;
+  const x = tip[0] + 8 + (foot - 14 - tip[0]) * t * 0.72;
+  const y = tip[1] + 8 + (deck - 26 - tip[1]) * t * 0.72;
+  return `M${x.toFixed(1)} ${y.toFixed(1)}L${(1432 - 330 * t).toFixed(1)} ${deck}`;
+}).join('');
+---
+<svg class="scene" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".95" /><stop offset=".35" stop-color="#ffd993" stop-opacity=".5" /><stop offset="1" stop-color="#ffe9c4" stop-opacity="0" /></radialGradient>
+    <linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a98c4" /><stop offset="1" stop-color="#a9b6d6" /></linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6d49a" /><stop offset="1" stop-color="#b9d3e2" /></linearGradient>
+  </defs>
+  <circle cx="852" cy="372" r="430" fill="url(#glow)" />
+  <circle class="sun-disc" cx="846" cy="338" r="40" fill="#fff3d2" />
+  <g class="massif">
+    <path d={m.body} fill="url(#mt)" />
+    <path d={m.snow} fill="#fffaf0" />
+    <path d={m.shade} fill="#5b70b4" fill-opacity=".42" />
+  </g>
+  {back.map((l, i) => (
+    <g class="ridge" style={`--i:${i}`}>
+      <path d={l.body} fill={l.fill} />
+      {l.trees && <path d={l.trees} fill={l.fill} />}
+      <path class="rule" d={l.edge} pathLength="1" />
+    </g>
+  ))}
+  <path d={`M820 ${deck + 6}C980 ${deck - 6} 1500 ${deck - 4} 1600 ${deck + 1}V${deck + 40}H740C760 ${deck + 24} 780 ${deck + 12} 820 ${deck + 6}Z`} fill="url(#water)" />
+  <g class="bridge">
+    <path d={cables} fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1" />
+    <path d={`M${foot + 16} ${deck}C${foot - 12} ${deck - 62} ${tip[0] + 44} ${tip[1] + 44} ${tip[0]} ${tip[1]}C${tip[0] + 6} ${tip[1] + 58} ${foot - 62} ${deck - 40} ${foot - 52} ${deck}Z`} fill="#fff" />
+    <path d={`M${foot + 16} ${deck}C${foot - 12} ${deck - 62} ${tip[0] + 44} ${tip[1] + 44} ${tip[0]} ${tip[1]}C${tip[0] + 34} ${tip[1] + 60} ${foot - 30} ${deck - 46} ${foot - 12} ${deck}Z`} fill="#9fb3cf" fill-opacity=".55" />
+    <path d={`M940 ${deck}H1460`} stroke="#fff" stroke-width="4.5" />
+  </g>
+  {front.map((l, i) => (
+    <g class="ridge" style={`--i:${i + 8}`}>
+      <path d={l.body} fill={l.fill} />
+      <path class="rule" d={l.edge} pathLength="1" />
+    </g>
+  ))}
+</svg>

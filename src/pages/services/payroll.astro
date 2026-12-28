@@ -1,0 +1,69 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import b from '../../data/business.json';
+import { serviceSchema } from '../../lib/schema';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }, { name: 'Payroll', path: '/services/payroll/' }];
+---
+<Base
+  title="Payroll Services in Redding, CA | Bolen Bookkeeping"
+  description="Payroll and payroll tax filings for small businesses and law firms in Redding, Shasta County, and nearby counties. Contact Teresa for a quote."
+  path="/services/payroll/"
+  crumbs={crumbs}
+  schema={[serviceSchema('/services/payroll/', 'Payroll for small businesses and law firms', 'Payroll')]}
+>
+  <PageHead seed={205} crumbs={crumbs} title="Payroll for small businesses and law firms" lead="Your people get paid, the payroll tax forms get filed, and it all lands in your books correctly.">
+    <div class="actions"><a class="btn" href="/contact-us/">{b.consult.cta}</a></div>
+  </PageHead>
+
+  <section class="band"><div class="wrap split">
+    <h2>Running your payroll</h2>
+    <div class="prose">
+      <p class="big">You send me the hours and any changes. I run the payroll.</p>
+      <p>Each paycheck splits into what your employee takes home and what you hold back for payroll taxes. As the employer, you owe some payroll tax on top. I keep track of all three.</p>
+      <figure class="paybar">
+        <div class="pay-row"><span class="take">Take-home pay</span><span class="held">Held back</span><span class="employer">Employer’s share</span></div>
+        <div class="pay-key"><span class="gross">Gross pay</span><span class="ontop">On top</span></div>
+        <figcaption>Not to scale. The payroll tax forms report what was held back and the employer’s share.</figcaption>
+      </figure>
+    </div>
+  </div></section>
+
+  <section class="band wash"><div class="wrap split">
+    <h2>Filing your payroll tax forms</h2>
+    <div class="prose">
+      <p>I file the payroll tax forms that go with the payroll I run. One person does both, so the forms match the paychecks.</p>
+      <p>I don’t prepare income tax returns. Your tax preparer handles those, and I keep your books ready for them.</p>
+    </div>
+  </div></section>
+
+  <section class="band"><div class="wrap pair">
+    <div>
+      <h2>Payroll and bookkeeping together</h2>
+    <div class="prose"><p>Payroll is often one of the biggest numbers in a small business. When I also do your <a href="/services/bookkeeping/">monthly bookkeeping</a>, wages and payroll taxes show up in the right place on your P&amp;L without you passing reports back and forth.</p></div>
+    </div>
+    <div>
+      <h2>What I need from you</h2>
+    <ul class="ticks">
+      <li>Hours or salary for each employee</li>
+      <li>Your pay schedule</li>
+      <li>New hires, raises, and departures as they happen</li>
+      <li>Records from any payroll you’ve already run this year</li>
+    </ul>
+    </div>
+  </div></section>
+
+
+  <section class="band rule-top"><div class="wrap split">
+    <h2>Get a payroll quote</h2>
+    <div class="prose"><p>Contact me for a payroll quote. Tell me how many people you pay and how often. <a href="/contact-us/">Ask for a payroll quote</a> or call <a href={b.phone.href}>{b.phone.display}</a>.</p></div>
+  </div></section>
+
+  <Faq items={[
+    { q: 'Do you file payroll taxes too?', a: 'Yes. I run payroll and file the payroll tax forms.' },
+    { q: 'Can you run payroll for my law firm?', a: 'Yes. I also keep the books for firms. See <a href="/attorneys/">bookkeeping for attorneys</a>.' },
+  ]} />
+  <Cta />
+</Base>

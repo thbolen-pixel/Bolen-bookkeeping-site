@@ -1,0 +1,9 @@
+---
+import reviews from '../data/reviews.json';
+const { id, class: cls } = Astro.props;
+const r = reviews.find((x) => x.id === id)! as { name: string; role?: string; date: string; text: string[] };
+---
+<figure class:list={['quote', cls]}>
+  <blockquote>{r.text.map((t) => <p>{t}</p>)}</blockquote>
+  <figcaption><strong>{r.name}</strong>{r.role && `, ${r.role}`}<br />Google review, {r.date}</figcaption>
+</figure>

@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import b from '../data/business.json';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Message sent', path: '/thank-you/' }];
+---
+<Base title="Message Sent | Bolen Bookkeeping" description="Your message to Bolen Bookkeeping was sent. Teresa replies within 24 hours." path="/thank-you/" crumbs={crumbs} noindex>
+  <PageHead seed={90} crumbs={crumbs} title="Thanks, I have your message" lead="I’ll reply within 24 hours to set up your free 15-minute consult.">
+    <p>If it’s easier to talk now, call or text <a href={b.phone.href}>{b.phone.display}</a>.</p>
+    <div class="actions"><a class="btn" href="/">Back to the homepage</a><a class="btn ghost" href="/about/">Read about Teresa</a></div>
+  </PageHead>
+</Base>

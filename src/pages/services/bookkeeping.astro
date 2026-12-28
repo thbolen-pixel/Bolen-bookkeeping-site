@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ProfitLoss from '../../components/ProfitLoss.astro';
+import Quote from '../../components/Quote.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import b from '../../data/business.json';
+import { serviceSchema } from '../../lib/schema';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }, { name: 'Bookkeeping', path: '/services/bookkeeping/' }];
+---
+<Base
+  title="Small Business Bookkeeping, Redding CA | Bolen Bookkeeping"
+  description="Monthly bookkeeping for Redding and Shasta County small businesses: transactions categorized, accounts reconciled, clear reports. From $400 a month."
+  path="/services/bookkeeping/"
+  crumbs={crumbs}
+  schema={[serviceSchema('/services/bookkeeping/', 'Monthly bookkeeping for small businesses', 'Bookkeeping')]}
+>
+  <PageHead seed={33} crumbs={crumbs} title="Monthly bookkeeping for small businesses" lead="Your transactions categorized, your accounts reconciled, and reports that make sense. From $400 a month.">
+    <div class="actions"><a class="btn" href="/contact-us/">{b.consult.cta}</a></div>
+    <p class="aside-link">Run a law firm? See <a href="/attorneys/">bookkeeping for attorneys</a>.</p>
+  </PageHead>
+
+  <section class="band"><div class="wrap split">
+    <h2>What gets done each month</h2>
+    <ul class="ledger-list">
+      <li><strong>Categorize</strong><span>Every transaction goes where it belongs, so your reports mean something.</span></li>
+      <li><strong>Reconcile</strong><span>Your books are matched to your bank and credit card statements, line by line.</span></li>
+      <li><strong>Track</strong><span>What you owe and what you’re owed: accounts payable and receivable.</span></li>
+      <li><strong>Report</strong><span>You get a P&amp;L and a balance sheet for the month.</span></li>
+    </ul>
+  </div></section>
+
+  <section id="reports" class="band wash"><div class="wrap">
+    <div class="split">
+      <h2>Reports you can actually use</h2>
+      <div class="prose">
+        <p class="big">A report only helps if you can read it. This is how I’d walk you through a profit and loss statement.</p>
+        <p>You’ll get a balance sheet too, which shows what the business owns and owes on a given day.</p>
+      </div>
+    </div>
+    <ProfitLoss />
+  </div></section>
+
+  <section class="band"><div class="wrap pair">
+    <div id="quickbooks">
+      <h2>Working in QuickBooks</h2>
+    <div class="prose"><p>I do the work in QuickBooks. If your file already exists and it’s a mess, I can sort it out first as a <a href="/services/catch-up-bookkeeping/">cleanup project</a>.</p></div>
+    </div>
+    <div>
+      <h2>What it costs</h2>
+    <div class="prose">
+      <p class="figure-price">From $400 <span>a month</span></p>
+      <p>Your price depends on how many accounts and transactions you have. Catch-up and cleanup work is not part of the monthly price. See <a href="/services/">services and pricing</a> for how each piece is quoted.</p>
+    </div>
+    </div>
+  </div></section>
+
+
+  <section class="band rule-top"><div class="wrap split">
+    <h2>What I need from you</h2>
+    <ul class="ticks">
+      <li>Bank and credit card statements for each business account</li>
+      <li>Your QuickBooks file, if you have one</li>
+      <li>Receipts or notes for anything I can’t identify</li>
+      <li>Quick answers when I have a question</li>
+    </ul>
+  </div></section>
+
+  <section class="quote-band"><div class="wrap"><Quote id="avie-zar" class="solo" /></div></section>
+
+  <Faq items={[
+    { q: 'What if my books are behind when we start?', a: "Then we start with a catch-up project to get you current. Monthly bookkeeping picks up from there." },
+    { q: 'Is payroll included in the monthly price?', a: 'No. <a href="/services/payroll/">Payroll</a> has its own quote, and I can do both.' },
+  ]} />
+  <Cta />
+</Base>

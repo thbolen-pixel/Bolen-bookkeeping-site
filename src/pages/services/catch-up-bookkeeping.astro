@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Months from '../../components/Months.astro';
+import Quote from '../../components/Quote.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import b from '../../data/business.json';
+import { serviceSchema } from '../../lib/schema';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }, { name: 'Catch-up and cleanup', path: '/services/catch-up-bookkeeping/' }];
+---
+<Base
+  title="Catch-Up & Cleanup Bookkeeping, Redding CA | Bolen"
+  description="Months behind, or did your own books and got stuck? Get catch-up and cleanup help in Redding and Shasta County, so your books are ready for tax time."
+  path="/services/catch-up-bookkeeping/"
+  crumbs={crumbs}
+  schema={[serviceSchema('/services/catch-up-bookkeeping/', 'Catch-up and cleanup bookkeeping', 'Catch-up bookkeeping')]}
+>
+  <PageHead seed={128} crumbs={crumbs} title="Catch-up and cleanup bookkeeping" lead="You were busy running the business. The books can still be fixed, and you don’t have to sort them out before you call me.">
+    <div class="actions"><a class="btn" href="/contact-us/">{b.consult.cta}</a></div>
+  </PageHead>
+
+  <section class="band"><div class="wrap">
+    <h2>Catch-up or cleanup: which do you need?</h2>
+    <div class="compare">
+      <article><h3>Catch-up</h3><p>Months were never entered. I record them from your statements until you’re current.</p><Months kind="catchup" /></article>
+      <article><h3>Cleanup</h3><p>Everything was entered, but some of it is wrong. I find the bad entries and fix them.</p><Months kind="cleanup" /></article>
+    </div>
+    <p class="after">Plenty of books need some of each. You don’t need to know which before we talk.</p>
+  </div></section>
+
+  <section class="band rule-top"><div class="wrap split">
+    <h2>Signs your books need work</h2>
+    <ul class="ticks">
+      <li>You haven’t opened QuickBooks in months</li>
+      <li>The balance in your books doesn’t match the bank</li>
+      <li>There’s a long list of uncategorized transactions</li>
+      <li>Personal and business spending are mixed together</li>
+      <li>Your tax preparer is waiting on you</li>
+    </ul>
+  </div></section>
+
+  <section class="band wash"><div class="wrap split">
+    <h2>How the project works</h2>
+    <ol class="numbered">
+      <li><h3>We talk</h3><p>In a free 15-minute consult, you tell me how far behind you are or what looks wrong.</p></li>
+      <li><h3>I quote it</h3><p>Catch-up and cleanup projects are quoted separately, after a free consult. This work is not part of the $400 monthly price.</p></li>
+      <li><h3>You send documents</h3><p>I send you a private Dropbox link for your statements.</p></li>
+      <li><h3>I do the work</h3><p>I enter what’s missing, fix what’s wrong, and ask you about anything I can’t identify.</p></li>
+    </ol>
+  </div></section>
+
+  <section class="band"><div class="wrap split">
+    <h2>What you have at the end</h2>
+    <div class="prose">
+      <Months kind="done" />
+      <p class="big">Every month entered, every account reconciled.</p>
+      <p>You also get a P&amp;L and balance sheet you can hand to your tax preparer.</p>
+    </div>
+  </div></section>
+
+  <section class="quote-band"><div class="wrap"><Quote id="carlie-osuorji" class="solo" /></div></section>
+
+  <section class="band"><div class="wrap split">
+    <h2>Keeping it that way</h2>
+    <div class="prose"><p>Once you’re current, <a href="/services/bookkeeping/">monthly bookkeeping</a> keeps you there. It starts at $400 a month. It’s your choice, and you can take the finished books and run with them.</p></div>
+  </div></section>
+
+  <Faq items={[
+    { q: 'What is the difference between catch-up and cleanup?', a: 'Catch-up records months that were never entered. Cleanup fixes entries that are wrong.' },
+    { q: 'How far behind is too far behind?', a: "A few months or an entire year is fine. Tell me when you stopped, and we’ll start there." },
+    { q: 'Is catch-up work included in the $400?', a: 'No. It is a separate project with its own quote.' },
+  ]} />
+  <Cta />
+</Base>

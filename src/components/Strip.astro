@@ -1,0 +1,20 @@
+---
+// Ridges for the foot of a page header or the top of the footer. With `rise`, they
+// stay low on the left, under the text, and climb to the right.
+import { ridges } from '../lib/ridges';
+interface Props { seed: number; colors: string[]; count?: number; rise?: boolean; trees?: number[] }
+const { seed, colors, count = 5, rise = false, trees = [] } = Astro.props;
+const H = rise ? 400 : 180;
+const layers = ridges({
+  seed, width: 1600, height: H, count, colors, treesOn: trees,
+  ...(rise ? { top: 306, bottom: 392, amplitude: 300, calmLeft: 0.1, calmUntil: 0.92 } : { top: 100, bottom: 176, amplitude: 90 }),
+});
+---
+<svg class:list={['strip', { rise }]} viewBox={`0 0 1600 ${H}`} preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
+  {layers.map((l) => (
+    <g>
+      <path d={l.body + l.trees} fill={l.fill} />
+      <path d={l.edge} fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.2" />
+    </g>
+  ))}
+</svg>

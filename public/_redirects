@@ -1,0 +1,6 @@
+# Old booking tool
+/contact-us/ola/*   /contact-us/   301
+/m/bookings         /contact-us/   301
+
+# Old store URL, which was a copy of the homepage
+/ols/*              /              301

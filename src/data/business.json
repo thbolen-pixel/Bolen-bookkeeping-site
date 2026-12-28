@@ -1,0 +1,45 @@
+{
+  "name": "Bolen Bookkeeping",
+  "url": "https://bolenbookkeeping.com",
+  "owner": "Teresa Bolen",
+  "founded": "2022",
+  "phone": {
+    "display": "(530) 710-3314",
+    "href": "tel:+15307103314",
+    "text": "sms:+15307103314",
+    "schema": "+1-530-710-3314"
+  },
+  "email": "teresa@bolenbookkeeping.com",
+  "location": {
+    "locality": "Palo Cedro",
+    "region": "CA",
+    "country": "US",
+    "line": "Palo Cedro, CA",
+    "short": "Serving Redding, Shasta County, and nearby counties",
+    "full": "Based in Palo Cedro, serving Redding and Shasta County, plus Tehama, Trinity, Siskiyou, and Humboldt counties."
+  },
+  "areaServed": {
+    "cities": ["Redding, CA"],
+    "counties": ["Shasta County, CA", "Tehama County, CA", "Trinity County, CA", "Siskiyou County, CA", "Humboldt County, CA"]
+  },
+  "hours": {
+    "display": "Monday to Friday, 9 AM to 5 PM. Weekends by appointment.",
+    "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    "opens": "09:00",
+    "closes": "17:00"
+  },
+  "pricing": {
+    "bookkeeping": "$400",
+    "bookkeepingLine": "From $400 a month",
+    "catchUp": "Quoted separately",
+    "payroll": "Contact me for a quote"
+  },
+  "consult": { "minutes": 15, "cta": "Book a free 15-minute consult" },
+  "replyTime": "I reply within 24 hours.",
+  "documents": "I use Dropbox, which encrypts files while they’re being sent and while they’re stored.",
+  "google": {
+    "placeId": "ChIJZ76Ag0GH5E4RRSjk6ckvfkQ",
+    "profileUrl": "https://maps.google.com/maps?cid=4935434785903618117"
+  },
+  "description": "Bookkeeping and payroll for attorneys and small businesses in Redding, Shasta County, and nearby Northern California counties."
+}

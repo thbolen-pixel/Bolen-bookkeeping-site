@@ -1,0 +1,138 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Scene from '../components/Scene.astro';
+import AreaMap from '../components/AreaMap.astro';
+import Reviews from '../components/Reviews.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import photo from '../assets/teresa-portrait.jpg';
+import b from '../data/business.json';
+import { homeSchema } from '../lib/schema';
+
+const ledger = [
+  { href: '/services/bookkeeping/', name: 'Monthly bookkeeping', what: 'Your books kept up, every month', price: 'from $400 a month' },
+  { href: '/services/catch-up-bookkeeping/', name: 'Catch-up and cleanup', what: 'Behind, or tangled', price: 'quoted separately' },
+  { href: '/services/payroll/', name: 'Payroll', what: 'Pay runs and payroll tax forms', price: 'contact me for a quote' },
+];
+const faq = [
+  { q: 'How much does bookkeeping cost?', a: 'Monthly bookkeeping starts at $400. Your price depends on how many accounts and transactions you have. Catch-up projects and payroll are quoted separately.' },
+  { q: 'Who will be doing my books?', a: 'I will. Bolen Bookkeeping is just me.' },
+  { q: 'Do you work in person or online?', a: 'Both. Weekend appointments are available.' },
+  { q: 'Do you prepare tax returns?', a: 'Not income tax returns. I keep your books organized and ready for your tax preparer. I do file payroll tax forms for payroll clients.' },
+  { q: 'How do we share documents safely?', a: `${b.documents} Please don’t send financial documents through the website form.` },
+  { q: 'Where are you, and which areas do you serve?', a: b.location.full.replace('Based', "I’m based") },
+];
+---
+<Base
+  title="Bookkeeping in Redding, CA | Bolen Bookkeeping"
+  description="Bookkeeping and payroll for attorneys and small businesses in Redding, Shasta County, and nearby. From $400 a month. Book a free 15-minute consult."
+  path="/"
+  schema={[homeSchema]}
+>
+  <div class="hero">
+    <div class="wrap hero-copy">
+      <h1>Bookkeeping and payroll for Redding and Shasta County</h1>
+      <p class="lead">I’m Teresa Bolen. I keep the books for attorneys and small businesses, and I explain what the numbers mean.</p>
+      <div class="actions">
+        <a class="btn" href="/contact-us/">{b.consult.cta}</a>
+        <a class="btn ghost" href={b.phone.href}>Call {b.phone.display}</a>
+      </div>
+    </div>
+    <Scene />
+    <div class="hero-ledger">
+      <ul class="wrap">
+        {ledger.map((l) => (
+          <li><a href={l.href}><span class="l-name">{l.name}</span><span class="l-what">{l.what}</span><span class="l-price">{l.price}</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <section class="band" aria-labelledby="who">
+    <div class="wrap">
+      <h2 id="who">Who I work with</h2>
+      <div class="who">
+        <article class="who-card law">
+          <h3>Attorneys and law firms</h3>
+          <p>Monthly books, client trust account records, and payroll for solo attorneys and small firms.</p>
+          <div class="mini mini-match" aria-hidden="true">
+            <span>Bank statement</span><i></i><span>Account journal</span><i></i><span>Client ledgers</span><i></i>
+          </div>
+          <a class="go" href="/attorneys/">Bookkeeping for attorneys</a>
+        </article>
+        <article class="who-card biz">
+          <h3>Small businesses</h3>
+          <p>Transactions categorized, accounts reconciled, and reports you can use to make decisions.</p>
+          <div class="mini mini-pl" aria-hidden="true">
+            <span>Money in</span><i style="--w:100%"></i><span>Costs</span><i style="--w:68%"></i><span>What’s left</span><i style="--w:32%"></i>
+          </div>
+          <a class="go" href="/services/bookkeeping/">Bookkeeping for small businesses</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band rule-top" aria-labelledby="what">
+    <div class="wrap split">
+      <h2 id="what">What I do</h2>
+      <div class="entries">
+        <article>
+          <h3><a href="/services/bookkeeping/">Monthly bookkeeping</a></h3>
+          <p>Every month I categorize your transactions, reconcile your bank and credit card accounts, and send you a P&amp;L and balance sheet. Bookkeeping starts at $400 a month.</p>
+        </article>
+        <article>
+          <h3><a href="/services/catch-up-bookkeeping/">Catch-up and cleanup</a></h3>
+          <p>If you’re months behind, I enter what’s missing. If you did your own books and got stuck, I fix what’s wrong. These are separate projects with their own quote.</p>
+        </article>
+        <article>
+          <h3><a href="/services/payroll/">Payroll</a></h3>
+          <p>I run your payroll and file your payroll tax forms. It works alongside your bookkeeping, so wages land in the right place in your books.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="teresa" aria-labelledby="teresa-title">
+    <div class="teresa-photo">
+      <Picture src={photo} alt="Teresa Bolen, owner of Bolen Bookkeeping" formats={['avif', 'webp']} fallbackFormat="jpg" widths={[480, 640, 800]} sizes="(min-width: 900px) 46vw, 100vw" quality={55} loading="lazy" decoding="async" />
+    </div>
+    <div class="teresa-copy">
+      <h2 id="teresa-title">A bookkeeper who explains the numbers</h2>
+      <p class="big">I spent years teaching, so I’ll explain your profit and loss statement until it makes sense.</p>
+      <p>I’ve owned small businesses, so I know why the books slide to the bottom of the list. I’ve also served as Treasurer on local boards, where other people relied on my numbers being right.</p>
+      <p>You’ll always deal with me. I know your books because I’m the one keeping them.</p>
+      <a class="go" href="/about/">More about Teresa</a>
+    </div>
+  </section>
+
+  <Reviews />
+
+  <section class="band how" aria-labelledby="how">
+    <div class="wrap">
+      <h2 id="how">How it works</h2>
+      <svg class="settle" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M0 96L34 40L58 74L96 12L128 88L160 52L196 104L236 26L268 82L300 58L336 100L372 66L402 90L446 60L486 94L530 72L574 92L622 78L668 90L716 82L770 89L830 85L900 87.5L980 87L1200 87" vector-effect="non-scaling-stroke" />
+      </svg>
+      <ol class="steps">
+        <li><h3>A free consult</h3><p>We talk for 15 minutes about your business and where the books stand today.</p></li>
+        <li><h3>A look at your books</h3><p>I see what’s there, what’s missing, and what needs fixing first.</p></li>
+        <li><h3>A clear monthly price</h3><p>You get one monthly number. If you need catch-up work first, that gets its own quote.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="service-area" class="area" aria-labelledby="area-title">
+    <div class="wrap area-grid">
+      <div>
+        <h2 id="area-title">Where I work</h2>
+        <p class="big">Based in Palo Cedro, serving Redding and Shasta County.</p>
+        <p>I also work with clients in Tehama, Trinity, Siskiyou, and Humboldt counties. We can meet in person or do everything online.</p>
+      </div>
+      <AreaMap />
+    </div>
+  </section>
+
+  <Faq items={faq} />
+  <Cta />
+</Base>

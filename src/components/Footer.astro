@@ -1,0 +1,33 @@
+---
+import b from '../data/business.json';
+import Strip from './Strip.astro';
+---
+<footer class="site-footer">
+  <Strip seed={310} count={6} colors={['#2b7474', '#1d5a5d', '#12393e']} trees={[2, 3]} />
+  <div class="footer-body">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="footer-name">{b.name}</p>
+        <p>{b.location.line}<br />{b.location.short}</p>
+        <p>Teresa Bolen, bookkeeper. In business since {b.founded}. Insured.</p>
+      </div>
+      <div>
+        <p><a href={b.phone.href}>{b.phone.display}</a><br /><a href={`mailto:${b.email}`}>{b.email}</a></p>
+        <p>{b.hours.display}</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="/attorneys/">For Attorneys</a></li>
+          <li><a href="/services/">Services and pricing</a></li>
+          <li><a href="/services/bookkeeping/">Monthly bookkeeping</a></li>
+          <li><a href="/services/catch-up-bookkeeping/">Catch-up and cleanup</a></li>
+          <li><a href="/services/payroll/">Payroll</a></li>
+          <li><a href="/about/">About Teresa</a></li>
+          <li><a href="/contact-us/">Contact</a></li>
+          <li><a href="/privacy/">Privacy policy</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="wrap copyright">© {new Date().getFullYear()} {b.name}</p>
+  </div>
+</footer>

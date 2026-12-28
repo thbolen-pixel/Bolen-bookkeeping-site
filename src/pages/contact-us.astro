@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import b from '../data/business.json';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact-us/' }];
+---
+<Base
+  title="Contact Bolen Bookkeeping | Redding & Shasta County"
+  description="Call or text (530) 710-3314, or send a message to book a free 15-minute consult. Replies within 24 hours. Serving Redding and Shasta County."
+  path="/contact-us/"
+  crumbs={crumbs}
+>
+  <PageHead seed={150} crumbs={crumbs} title="Book a free 15-minute consult" lead="Send a message with a few good times, or just call. There’s no charge and nothing to prepare." />
+
+  <div class="wrap contact-grid">
+    <section class="form-panel" aria-labelledby="send">
+      <h2 id="send">Send a message</h2>
+      <form name="contact" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="contact" />
+        <input type="hidden" name="subject" value="New website inquiry (%{submissionId})" />
+        <p class="visually-hidden" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+        <div class="field half"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required /></div>
+        <div class="field half"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required /></div>
+        <div class="field half"><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel" /></div>
+        <div class="field half"><label for="service">What do you need help with?</label>
+          <select id="service" name="service">
+            <option>Bookkeeping for a small business</option>
+            <option>Bookkeeping for a law firm</option>
+            <option>Catch-up or cleanup</option>
+            <option>Payroll</option>
+            <option>Not sure yet</option>
+          </select></div>
+        <div class="field"><label for="best-time">Good days and times for a 15-minute call (optional)</label><input id="best-time" name="best-time" /></div>
+        <div class="field"><label for="message">Tell me a little about your business</label><textarea id="message" name="message" rows="5" required></textarea></div>
+        <p class="warning">Please don’t send bank account numbers, Social Security numbers, tax documents, or passwords through this form. Once we talk, I’ll send you a private Dropbox link for documents. Attorneys, please leave out confidential client information.</p>
+        <div class="submit"><button class="btn" type="submit">Request my free consult</button><p>{b.replyTime} See the <a href="/privacy/">privacy policy</a>.</p></div>
+      </form>
+    </section>
+    <div class="contact-side">
+      <section><h2>Call, text, or email</h2>
+        <p><a class="phone-big" href={b.phone.href}>{b.phone.display}</a></p>
+        <p><a href={b.phone.text}>Send a text</a><br /><a href={`mailto:${b.email}`}>{b.email}</a></p></section>
+      <section><h2>Hours</h2><p>{b.hours.display}</p></section>
+      <section><h2>Where I work</h2><p>{b.location.full} In person or online.</p></section>
+      <section><h2>What happens next</h2>
+        <ol><li>I reply within 24 hours to set a time.</li><li>We talk for 15 minutes.</li><li>I tell you what I’d do, and what the next step is.</li></ol></section>
+    </div>
+  </div>
+</Base>

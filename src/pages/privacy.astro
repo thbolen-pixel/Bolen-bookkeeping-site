@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import b from '../data/business.json';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Privacy policy', path: '/privacy/' }];
+---
+<Base
+  title="Privacy Policy | Bolen Bookkeeping"
+  description="What Bolen Bookkeeping collects through this website, how it is used, which outside services are involved, and how to ask for changes or deletion."
+  path="/privacy/"
+  crumbs={crumbs}
+>
+  <PageHead seed={18} crumbs={crumbs} title="Privacy policy" lead="This covers bolenbookkeeping.com. In short: I collect what you type into the contact form, I use it to reply, and I don’t sell it." />
+  <div class="wrap legal">
+    <p>Effective December 28, 2026.</p>
+    <h2>What I collect</h2>
+    <p>If you use the contact form, I receive your name, email address, phone number if you give one, the service you’re asking about, the times that suit you, and your message. If you call, text, or email, I receive what you share that way.</p>
+    <p>Please don’t send bank account numbers, Social Security numbers, tax documents, or passwords through the form.</p>
+    <h2>How I use it</h2>
+    <p>I use it to reply, set up a consult, and prepare a quote. I don’t sell or rent your information, and I don’t use it for advertising.</p>
+    <h2>Outside services</h2>
+    <h3>Netlify</h3>
+    <p>Netlify hosts this website and processes the contact form. It stores form submissions and passes them to me by email. Like most web hosts, it also handles technical data such as IP addresses to run and protect the site. See the <a href="https://www.netlify.com/privacy/">Netlify privacy policy</a>.</p>
+    <h3>Google reviews</h3>
+    <p>The reviews section on the homepage can load content from Google. If it loads, Google receives technical information such as your IP address and browser type, and may set or read cookies. See the <a href="https://policies.google.com/privacy">Google privacy policy</a>.</p>
+    <h3>Dropbox</h3>
+    <p>If you become a client, or I need documents to give you a quote, I’ll send you a private Dropbox link. Dropbox encrypts files while they’re being sent and while they’re stored. See the <a href="https://www.dropbox.com/privacy">Dropbox privacy policy</a>.</p>
+    <h2>Cookies and tracking</h2>
+    <p>This site doesn’t set its own cookies and has no analytics or advertising trackers. Because I don’t track visitors over time or across other websites, the site doesn’t respond differently to Do Not Track signals.</p>
+    <h2>Seeing, changing, or deleting your information</h2>
+    <p>Email <a href={`mailto:${b.email}`}>{b.email}</a> or call <a href={b.phone.href}>{b.phone.display}</a>, and I’ll show you what I have from this website, correct it, or delete it. I may need to keep some records if you’re a client or if the law requires it.</p>
+    <h2>Changes to this policy</h2>
+    <p>If this policy changes, I’ll post the new version here with a new effective date.</p>
+  </div>
+</Base>

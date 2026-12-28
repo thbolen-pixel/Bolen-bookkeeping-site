@@ -1,0 +1,16 @@
+---
+// Example figures. The three totals must match, and the client balances must add up to them.
+const clients = [['Client A', '4,200.00'], ['Client B', '1,850.00'], ['Client C', '6,400.00']];
+---
+<figure class="threeway">
+  <div class="tw-grid">
+    <div class="tw-card"><p class="tw-name">Bank statement</p><p class="tw-note">Balance after deposits and checks still clearing</p><p class="tw-total">$12,450.00</p></div>
+    <div class="tw-card"><p class="tw-name">Account journal</p><p class="tw-note">Every deposit and payment, in order</p><p class="tw-total">$12,450.00</p></div>
+    <div class="tw-card">
+      <p class="tw-name">Client ledgers</p>
+      <dl>{clients.map(([n, v]) => <div><dt>{n}</dt><dd>{v}</dd></div>)}</dl>
+      <p class="tw-total">$12,450.00</p>
+    </div>
+  </div>
+  <figcaption>A three-way reconciliation: three separate records of the same money, and one balance. Example figures.</figcaption>
+</figure>

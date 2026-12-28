@@ -1,0 +1,51 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Cta from '../components/Cta.astro';
+import photo from '../assets/teresa-square.jpg';
+import b from '../data/business.json';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'About', path: '/about/' }];
+---
+<Base
+  title="About Teresa Bolen, Redding Bookkeeper | Bolen Bookkeeping"
+  description="Meet Teresa Bolen, a former educator and small-business owner who helps attorneys and business owners in Shasta County understand their numbers."
+  path="/about/"
+  crumbs={crumbs}
+>
+  <PageHead seed={77} crumbs={crumbs} title="About Teresa Bolen" lead="I keep the books for attorneys and small businesses around Shasta County. Before that, I was a teacher and a small-business owner." figure>
+    <Picture slot="figure" src={photo} alt="Teresa Bolen, owner of Bolen Bookkeeping" formats={['avif', 'webp']} fallbackFormat="jpg" widths={[480, 800, 936]} sizes="(min-width: 900px) 440px, 90vw" quality={55} loading="eager" fetchpriority="high" />
+  </PageHead>
+
+  <section class="band"><div class="wrap split">
+    <h2>From the classroom to the books</h2>
+    <div class="prose">
+      <p class="big">Teaching taught me to take something complicated and break it down until it’s useful.</p>
+      <p>I have a master’s degree in education and spent years teaching. I started Bolen Bookkeeping in {b.founded}, and I bring the same approach to it. Keeping your books organized is half the job. The other half is making sure you understand what they say.</p>
+    </div>
+  </div></section>
+
+  <section class="band rule-top"><div class="wrap pair">
+    <div>
+      <h2>I’ve owned small businesses too</h2>
+    <div class="prose"><p>I’ve owned several small businesses, so I know why the books slide to the bottom of the list. Owning a business means wearing a lot of hats. I know how much time and effort it takes, and I like making the financial side easier.</p></div>
+    </div>
+    <div>
+      <h2>Board President and Treasurer</h2>
+    <div class="prose"><p>I’ve served on several local boards, including as President and as Treasurer. Other people relied on my numbers being right. That taught me a lot about budgeting, and about what careful records are worth.</p></div>
+    </div>
+  </div></section>
+
+
+  <section class="band wash"><div class="wrap split">
+    <h2>What working with me is like</h2>
+    <ul class="ledger-list">
+      <li><strong>It’s just me</strong><span>I answer the phone, and I do the books.</span></li>
+      <li><strong>I reply</strong><span>You’ll hear back within 24 hours.</span></li>
+      <li><strong>I explain</strong><span>Ask what a number means as many times as you need to.</span></li>
+      <li><strong>I’m flexible</strong><span>We can meet in person or online, and on weekends by appointment.</span></li>
+      <li><strong>I’m insured</strong><span>And I use encrypted file sharing through Dropbox for your documents.</span></li>
+    </ul>
+  </div></section>
+  <Cta title="Book a free consult" />
+</Base>

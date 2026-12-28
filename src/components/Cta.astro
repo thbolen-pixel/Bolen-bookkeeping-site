@@ -1,0 +1,18 @@
+---
+import b from '../data/business.json';
+interface Props { title?: string; text?: string; note?: string }
+const { title = b.consult.cta, text = "Tell me what’s going on with your books, and I’ll tell you how I can help.", note } = Astro.props;
+---
+<section class="cta" aria-labelledby="cta-title">
+  <div class="wrap cta-grid">
+    <div>
+      <h2 id="cta-title" set:html={title.replace('15-minute', '<span class="nb">15-minute</span>')} />
+      <p>{text}</p>
+      {note && <p class="cta-note">{note}</p>}
+    </div>
+    <div class="cta-actions">
+      <a class="btn" href="/contact-us/">{b.consult.cta}</a>
+      <p>Or call or text <a href={b.phone.href}>{b.phone.display}</a>. {b.replyTime}</p>
+    </div>
+  </div>
+</section>

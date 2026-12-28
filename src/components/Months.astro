@@ -1,0 +1,13 @@
+---
+const m = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const { kind } = Astro.props;
+const state = (i: number) => kind === 'catchup' ? (i < 5 ? 'ok' : 'gap') : kind === 'cleanup' ? ([1, 4, 5, 9].includes(i) ? 'bad' : 'ok') : 'ok';
+const label = {
+  catchup: 'A year of books with January to May entered and June to December missing.',
+  cleanup: 'A year of books with every month entered, but four months containing mistakes.',
+  done: 'A year of books with all twelve months entered and correct.',
+}[kind as 'catchup' | 'cleanup' | 'done'];
+---
+<div class="months" role="img" aria-label={label}>
+  {m.map((x, i) => <span class={state(i)}><b>{x}</b><i></i><i></i><i></i></span>)}
+</div>

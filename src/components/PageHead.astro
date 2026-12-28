@@ -1,0 +1,27 @@
+---
+import Strip from './Strip.astro';
+import type { Crumb } from '../lib/schema';
+interface Props { title: string; lead?: string; crumbs?: Crumb[]; seed?: number; tone?: 'sky' | 'deep'; figure?: boolean }
+const { title, lead, crumbs = [], seed = 5, tone = 'sky', figure = false } = Astro.props;
+const colors = tone === 'deep' ? ['#2b7474', '#4d8f90', '#a9cacb', '#ffffff'] : ['#a9bddb', '#c0d0e6', '#dfe8f3', '#ffffff'];
+---
+<div class:list={['page-head', tone, { 'has-figure': figure }]}>
+  <div class="wrap page-head-grid">
+    <div class="page-head-copy">
+      {crumbs.length > 0 && (
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <ol>
+            {crumbs.map((c, i) => (
+              <li>{i < crumbs.length - 1 ? <a href={c.path}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>
+            ))}
+          </ol>
+        </nav>
+      )}
+      <h1 set:html={title.replace('15-minute', '<span class="nb">15-minute</span>')} />
+      {lead && <p class="lead">{lead}</p>}
+      <slot />
+    </div>
+    {figure && <div class="page-head-figure"><slot name="figure" /></div>}
+  </div>
+  <Strip seed={seed} colors={colors} count={6} rise={!figure} />
+</div>

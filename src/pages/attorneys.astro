@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import ThreeWay from '../components/ThreeWay.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import b from '../data/business.json';
+import { serviceSchema } from '../lib/schema';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'For Attorneys', path: '/attorneys/' }];
+---
+<Base
+  title="Bookkeeping for Attorneys in Redding, CA | Bolen Bookkeeping"
+  description="Law firm bookkeeping in Redding and Shasta County: monthly books, client trust account records, and payroll. One person who knows your books."
+  path="/attorneys/"
+  crumbs={crumbs}
+  schema={[serviceSchema('/attorneys/', 'Bookkeeping for attorneys and small law firms', 'Law firm bookkeeping', 'Attorneys and law firms')]}
+>
+  <PageHead tone="deep" seed={64} crumbs={crumbs} title="Bookkeeping for attorneys and small law firms" lead="Monthly books, client trust account records, and payroll, all kept by one person. I work with firms in Redding, Shasta County, and nearby counties.">
+    <div class="actions">
+      <a class="btn sun" href="/contact-us/">{b.consult.cta}</a>
+      <a class="btn ghost light" href="#trust-accounts">How I handle trust accounts</a>
+    </div>
+  </PageHead>
+
+  <section class="band"><div class="wrap split">
+    <h2>Books that keep up with your practice</h2>
+    <div class="prose">
+      <p class="big">Client work comes first, and the books wait. Then it’s the end of the month, and the trust account still needs to be reconciled.</p>
+      <p>I take the record-keeping off your desk. You get books that are current, and records you can open and follow when you need them.</p>
+    </div>
+  </div></section>
+
+  <section class="band rule-top"><div class="wrap split">
+    <h2>What I handle each month</h2>
+    <ul class="ledger-list">
+      <li><strong>Operating account</strong><span>Transactions categorized, with bank and credit card accounts reconciled.</span></li>
+      <li><strong>Client trust account</strong><span>Journal and client ledgers kept up to date, with the reconciliation prepared for your review.</span></li>
+      <li><strong>Reports</strong><span>A P&amp;L and balance sheet for the firm, with an explanation if you want one.</span></li>
+      <li><strong>Tax time</strong><span>Books organized and ready for your tax preparer.</span></li>
+    </ul>
+  </div></section>
+
+  <section id="trust-accounts" class="band wash"><div class="wrap">
+    <div class="split">
+      <h2>Client trust accounts</h2>
+      <div class="prose">
+        <p class="big">I keep your trust account journal and client ledgers up to date and prepare your monthly three-way reconciliation for your review.</p>
+        <p>California’s <a href="https://www.calbar.ca.gov/Portals/0/documents/rules/Rule_1.15.pdf">Rule 1.15</a> asks attorneys to keep a ledger for each client, a journal for each trust account, the bank statements, and monthly reconciliations. Those are the records I work on.</p>
+      </div>
+    </div>
+    <ThreeWay />
+    <p class="plain-line">You stay responsible for your trust account. My job is to keep the records accurate and ready for you to review.</p>
+  </div></section>
+
+  <section class="band"><div class="wrap pair">
+    <div>
+      <h2>Payroll for your staff</h2>
+    <div class="prose">
+      <p>If you have a paralegal, an assistant, or associates on payroll, I can run it and file the payroll tax forms. See <a href="/services/payroll/">payroll for small businesses and law firms</a>.</p>
+    </div>
+    </div>
+    <div>
+      <h2>One person, not a rotating team</h2>
+    <div class="prose">
+      <p class="big">You’ll always deal with me. I know your books because I’m the one keeping them.</p>
+      <p>You won’t explain your accounts to someone new every few months. When you call with a question, the person who answers is the person who did the work.</p>
+    </div>
+    </div>
+  </div></section>
+
+
+  <Faq items={[
+    { q: 'Do you handle client trust accounts?', a: 'Yes. I keep the records and prepare the reconciliation, and you review it. You stay responsible for the account.' },
+    { q: "What if our books are already behind?", a: 'Then we start there. <a href="/services/catch-up-bookkeeping/">Catch-up and cleanup bookkeeping</a> is a separate project with its own quote.' },
+    { q: 'What does it cost for a law firm?', a: 'It depends on your accounts and transactions, so I give you a quote after a free consult.' },
+  ]} />
+  <Cta title="Book a free consult" text="Fifteen minutes is enough to tell me about your firm, your accounts, and what you want off your desk." note="Please don’t include confidential client information in your message." />
+</Base>
